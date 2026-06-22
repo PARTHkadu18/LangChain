@@ -1,0 +1,15 @@
+from langchain_core.tools import BaseTool
+from typing import Type
+
+class MultiplyInput(BaseModel):
+    a: int = Field(description="The first number to multiply")
+    b: int = Field(description="The second number to multiply")
+
+class MultiplyTool(BaseTool):
+    name: str="multiply",
+    description: str="Multipy two numbers"
+
+    args_schema: Type[BaseModel]=MultiplyInput
+
+    def _run(self, a: int, b: int) -> int:
+        return a*b
